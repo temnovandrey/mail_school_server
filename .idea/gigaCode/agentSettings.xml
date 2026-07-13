@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GigaCodeAgentSettings">
+    <option name="autoApprovedCommands">
+      <list>
+        <Execute>
+          <option name="pattern" value="pip install *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="cd *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="python pip *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="python main.py" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="taskkill /F /IM python.exe" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="&quot;D:/Документы/информатика/python/Программы Python/почтовый сервер/.venv/Scripts/python.exe&quot; &quot;D:/Документы/информатика/python/Программы Python/почтовый сервер/main.py&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value=".venv\Scripts\python.exe main.py" />
+        </Execute>
+      </list>
+    </option>
+  </component>
+</project>

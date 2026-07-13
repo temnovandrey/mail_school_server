@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Сообщение - Почтовый Сервер{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-envelope-open"></i> {{ message.subject }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-primary me-2">От: {{ message.sender_name }}</span>
+                            <span class="text-muted"><i class="bi bi-clock"></i> {{ message.sent_at }}</span>
+                        </div>
+                        <div>
+                            <a href="{{ url_for('mail') }}" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-arrow-left"></i> Назад
+                            </a>
+                            <a href="{{ url_for('delete_message', message_id=message.id) }}" 
+                               class="btn btn-outline-danger btn-sm"
+                               onclick="return confirm('Удалить это сообщение?')">
+                                <i class="bi bi-trash"></i> Удалить
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="message-body">
+                    <p class="lead">{{ message.body }}</p>
+                </div>
+                
+                {% if message.sender_email %}
+                <div class="mt-4 pt-4 border-top">
+                    <small class="text-muted">
+                        <i class="bi bi-envelope"></i> Email отправителя: {{ message.sender_email }}
+                    </small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
